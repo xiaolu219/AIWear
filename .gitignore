@@ -1,0 +1,48 @@
+# IDE
+.idea/
+*.iml
+
+# Java
+target/
+*.class
+*.log
+
+# Python
+__pycache__/
+*.pyc
+.venv/
+venv/
+AIWearPython/.env
+AIWearPython/.cache/
+AIWearPython/models/
+AIWearPython/clip-vit-base-patch16/
+
+# Spring config with secrets
+AIWear/src/main/resources/application.yml
+AIWear/src/main/resources/application-dev.yml
+AIWear/src/main/resources/application-prod.yml
+
+# Frontend - 注意你的目录叫 fronted，不是 frontend
+fronted/node_modules/
+fronted/dist/
+fronted/.env
+fronted/.env.local
+fronted/.env.development
+fronted/.env.production
+
+# Deploy configs with secrets
+deploy/docker-compose-mid.yml
+deploy/mysql/*.env
+deploy/mysql/sql/inituser.sql
+deploy/redis/conf/redis.conf
+deploy/redis/conf/*.conf
+deploy/nginx/conf/nginx.conf
+
+# Local runtime files
+uploads/
+logs/
+data/
+
+# OS
+.DS_Store
+Thumbs.db
