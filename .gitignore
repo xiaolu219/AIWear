@@ -46,3 +46,8 @@ data/
 # OS
 .DS_Store
 Thumbs.db
+
+# Local release archives
+docs/releases/*.tar.gz
+docs/releases/*.sha256
+docs/releases/*-extracted/

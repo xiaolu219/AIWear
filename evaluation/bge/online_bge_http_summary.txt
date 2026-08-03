@@ -1,0 +1,27 @@
+AIWear BGE 线上 HTTP 回归评测
+============================================
+接口：http://127.0.0.1:5000/api/search-image
+用户 ID：10000001
+测试用例：37
+正例：31
+负例：6
+每条重复请求：3
+
+Hit@1：96.77%（30/31）
+Hit@3：100.00%（31/31）
+MRR：0.9839
+负例拒绝率：100.00%（6/6）
+HTTP 请求错误数：0
+
+平均响应时间：22.30 ms
+P50：21.71 ms
+P95：26.16 ms
+P99：55.63 ms
+
+离线对照：
+- BGE 无指令模式：Hit@1 96.77%，Hit@3 100%，MRR 0.9839
+- 字符匹配基线：Hit@1 90.32%，Hit@3 96.77%，MRR 0.9355
+
+异常/非首位用例数：1
+完整结果：/home/ubuntu/aiwear-eval/online_bge_http_results.csv
+异常结果：/home/ubuntu/aiwear-eval/online_bge_http_failures.csv

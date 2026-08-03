@@ -12,12 +12,22 @@ import requests
 import redis
 import torch
 from transformers import CLIPModel, CLIPProcessor
+from bge_retrieval import (
+    BGE_MODEL_NAME,
+    BGE_VECTOR_VERSION,
+    TEXT_SEARCH_ENABLE_LEGACY_FALLBACK,
+    TEXT_SEARCH_FALLBACK_THRESHOLD,
+    TEXT_SEARCH_THRESHOLD,
+    TEXT_SEARCH_TOP_K,
+    bge_text_to_512d,
+)
+import dashscope
 from dashscope.aigc import MultiModalConversation
 from deepagents import create_deep_agent
 from flask import Flask, request, jsonify
 from io import BytesIO
 
-from flask.cli import load_dotenv
+from dotenv import load_dotenv
 from langchain_community.chat_models.tongyi import ChatTongyi
 from langchain_core.messages.human import HumanMessage
 from langchain_core.prompts.chat import ChatPromptTemplate
@@ -32,23 +42,41 @@ load_dotenv()
 
 API_KEY = os.getenv("DASHSCOPE_API_KEY")
 
-REDIS_HOST = os.getenv("REDIS_HOST", "localhost")
+if not API_KEY:
+    raise RuntimeError("DASHSCOPE_API_KEY 未配置，请检查 /opt/bite_wear/python/.env")
+
+dashscope.api_key = API_KEY
+if not API_KEY:
+    print("警告：未读取到 DASHSCOPE_API_KEY，请检查 .env 或环境变量。")
+
+BASE_DIR = os.path.dirname(os.path.abspath(__file__))
+
+# Redis 配置
+# 本项目部署时 Redis 通过 Docker 映射到宿主机 6379，所以 Python 服务访问 127.0.0.1 即可。
+REDIS_HOST = os.getenv("REDIS_HOST", "127.0.0.1")
 REDIS_PORT = int(os.getenv("REDIS_PORT", "6379"))
 REDIS_DB = int(os.getenv("REDIS_DB", "0"))
-REDIS_PASSWORD = os.getenv("REDIS_PASSWORD") or None
 REDIS_TIMEOUT_SECS = int(os.getenv("REDIS_TIMEOUT_SECS", "2"))
 
 _redis_client = redis.Redis(
     host=REDIS_HOST,
     port=REDIS_PORT,
     db=REDIS_DB,
-    password=REDIS_PASSWORD,
     socket_timeout=REDIS_TIMEOUT_SECS,
     socket_connect_timeout=REDIS_TIMEOUT_SECS,
-    decode_responses=True
+    decode_responses=True,
 )
 
-CLIP_MODEL_DIR = r"/home/bit/AIWear/clip-vit-base-patch16"
+# CLIP 模型目录
+# 服务器部署建议放到 /opt/bite_wear/python/models/clip-vit-base-patch16；
+# 如果 download.py 打印出的真实路径不同，就把 .env 里的 CLIP_MODEL_DIR 改成真实路径。
+CLIP_MODEL_DIR = os.getenv(
+    "CLIP_MODEL_DIR",
+    "/opt/bite_wear/python/models/clip-vit-base-patch16"
+)
+
+# DeepAgent skills 目录
+SKILLS_DIR = os.getenv("SKILLS_DIR", os.path.join(BASE_DIR, "skills"))
 _clip_model = None
 _clip_processor = None
 _clip_lock = threading.Lock()
@@ -344,8 +372,11 @@ def upload_image_api():
         if not description:
             return jsonify({"success": False, "error": "生成图片描述失败"}), 500
 
-        # 2) CLIP: 向量（512维）
+        # 2) CLIP：图像向量，用于图搜图
         embedding = clip_image_to_512d(image_data)
+
+        # 3) BGE：中文描述向量，用于文搜图
+        description_embedding = bge_text_to_512d(description)
 
         # 3) 写入 Redis
         image_id = uuid.uuid4().hex
@@ -355,6 +386,9 @@ def upload_image_api():
             "ossUrl": oss_url,
             "description": description,
             "embedding512": embedding,
+            "descriptionEmbedding512": description_embedding,
+            "descriptionEmbeddingModel": BGE_MODEL_NAME,
+            "descriptionEmbeddingVersion": BGE_VECTOR_VERSION,
         }
 
         redis_key = f"clip:image:{image_id}"
@@ -391,7 +425,7 @@ def search_image_api():
     逻辑：
     1) 读取 Redis: clip:user:{userId}:image_ids
     2) 再读取每个 clip:image:{imageId} 的缓存（包含 description, embedding512, ossUrl）
-    3) 文搜图：query 与 description 做相似度，>0.5 按相似度倒序
+    3) 文搜图：query 与 descriptionEmbedding512 计算 BGE 余弦相似度，按阈值过滤
     4) 图搜图：file 抽取 CLIP 向量，与 embedding512 做余弦相似度，>0.7 按相似度倒序
     """
     try:
@@ -448,22 +482,94 @@ def search_image_api():
                     )
 
         else:
+            query_vec = bge_text_to_512d(str(query))
+            bge_vector_count = 0
+
             for obj in items:
-                desc = obj.get("description")
-                if not desc:
+                emb = obj.get("descriptionEmbedding512")
+
+                if (
+                    not isinstance(emb, list)
+                    or len(emb) != 512
+                ):
                     continue
-                sim = text_similarity(str(query), str(desc))
-                print(sim)
-                if sim >= 0.1:
+
+                bge_vector_count += 1
+
+                sim = cosine_similarity_512(
+                    query_vec,
+                    emb,
+                )
+
+                if sim >= TEXT_SEARCH_THRESHOLD:
                     results.append(
                         {
-                            "filePath": obj.get("ossUrl") or obj.get("filePath") or "",
-                            "similarity": round(float(sim), 4),
+                            "filePath": (
+                                obj.get("ossUrl")
+                                or obj.get("filePath")
+                                or ""
+                            ),
+                            "similarity": round(
+                                float(sim),
+                                4,
+                            ),
                         }
                     )
 
-        results.sort(key=lambda x: x.get("similarity", 0.0), reverse=True)
-        return jsonify({"code": 200, "message": "查询成功", "data": results}), 200
+            # 迁移期降级：
+            # 只有当本次候选全部缺少 BGE 向量时，
+            # 才使用旧字符匹配；禁止混合两种分数排序。
+            if (
+                bge_vector_count == 0
+                and TEXT_SEARCH_ENABLE_LEGACY_FALLBACK
+            ):
+                for obj in items:
+                    desc = obj.get("description")
+
+                    if not desc:
+                        continue
+
+                    sim = text_similarity(
+                        str(query),
+                        str(desc),
+                    )
+
+                    if (
+                        sim
+                        >= TEXT_SEARCH_FALLBACK_THRESHOLD
+                    ):
+                        results.append(
+                            {
+                                "filePath": (
+                                    obj.get("ossUrl")
+                                    or obj.get("filePath")
+                                    or ""
+                                ),
+                                "similarity": round(
+                                    float(sim),
+                                    4,
+                                ),
+                            }
+                        )
+
+        results.sort(
+            key=lambda x: x.get(
+                "similarity",
+                0.0,
+            ),
+            reverse=True,
+        )
+
+        if is_text_search:
+            results = results[:TEXT_SEARCH_TOP_K]
+
+        return jsonify(
+            {
+                "code": 200,
+                "message": "查询成功",
+                "data": results,
+            }
+        ), 200
     except Exception as e:
         print(f"/api/search-image 执行失败: {e}")
         return jsonify({"code": 500, "message": "查询失败", "data": []}), 500
@@ -509,7 +615,7 @@ def edit_image_tool(image_path: str, instruction: str) -> str:
         }
 
         # 调用Dashscope编辑模型
-        response = MultiModalConversation.call(**params)
+        response = MultiModalConversation.call(api_key=API_KEY, **params)
 
         url = response['output']['choices'][0]['message']['content'][0]['image']
         return json.dumps({"success": True, "url": url}, ensure_ascii=False)
@@ -550,7 +656,7 @@ def merge_image_tool(image_path1: str, image_path2: str, instruction: str) -> st
             "messages": messages,
         }
 
-        response = MultiModalConversation.call(**params)
+        response = MultiModalConversation.call(api_key=API_KEY, **params)
         url = response["output"]["choices"][0]["message"]["content"][0]["image"]
         return json.dumps({"success": True, "url": url}, ensure_ascii=False)
     except Exception as e:
@@ -566,7 +672,7 @@ try:
     deep_agent = create_deep_agent(
         model=llm,
         tools=skills_tools,
-        skills=["/skills/"],
+        skills=[SKILLS_DIR],
         system_prompt=(
             "你是一个智能图片处理助手，你可以调用一个工具：\n"
             "- edit_image_tool：编辑单张图片 \n"
@@ -671,4 +777,8 @@ def skill_image_api():
 # 服务启动函数
 if __name__ == "__main__":
     print("AI服务启动成功！")
-    app.run(debug=True, host="0.0.0.0", port=5000)
+    app.run(
+        debug=os.getenv("FLASK_DEBUG", "false").lower() == "true",
+        host="0.0.0.0",
+        port=int(os.getenv("PORT", "5000"))
+    )

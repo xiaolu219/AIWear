@@ -1,0 +1,2 @@
+﻿case_id,case_type,query,expected_image_ids,rank,returned_count,top1_image_id,top1_similarity,top3,negative_rejected,avg_latency_ms,min_latency_ms,max_latency_ms,error
+S03,语义改写,红底小白花的夏季衬衣,43f7a83f03fe4c8aacc00ab495907137,2,6,c029c42edbc645ddb7fa9cb31bc0f015,0.6247,c029c42edbc645ddb7fa9cb31bc0f015:0.6247|43f7a83f03fe4c8aacc00ab495907137:0.6228|57a40237037b4e5095db712c316b883c:0.6105,,22.938808426260948,22.263068705797195,23.336741141974926,
