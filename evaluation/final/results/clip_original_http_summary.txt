@@ -1,0 +1,28 @@
+AIWear CLIP 原图图搜图回归结果
+==========================================
+图库规模：44 张
+测试图片：10 张
+正式 HTTP 请求：30 次
+
+原图 Hit@1：100.00%
+原图 Hit@3：100.00%
+MRR：1.0000
+HTTP 请求错误数：0
+
+Top1 平均相似度：1.000000
+Top1 最低相似度：1.000000
+
+平均响应时间：333.10 ms
+P50：328.88 ms
+P95：357.40 ms
+P99：395.49 ms
+
+验收标准：
+- 原图 Hit@1 = 100%
+- 原图 Hit@3 = 100%
+- HTTP 请求错误数 = 0
+- Top1 相似度应接近 1.0
+
+失败用例数：0
+完整结果：/home/ubuntu/aiwear-eval/clip_original_http_results.csv
+失败结果：/home/ubuntu/aiwear-eval/clip_original_http_failures.csv

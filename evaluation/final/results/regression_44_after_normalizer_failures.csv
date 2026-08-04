@@ -1,0 +1,1 @@
+﻿case_id,case_type,query,evaluation_rule,expected_image_ids,rank,returned_count,top1_image_id,top1_similarity,top3,passed,avg_latency_ms,error

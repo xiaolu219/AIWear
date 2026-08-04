@@ -1,0 +1,11 @@
+﻿case_id,category,expected_image_id,description,oss_url
+G01,单件上衣,56a08e8b198a4c1eb6a762e4d9d0bd24,一件黄色的露肩短款上衣，设计简约。 黄色，露肩，短款，上衣，简约,https://aiwear-1406195251.cos.ap-shanghai.myqcloud.com/images/18610092b09843dcb3c860e11bc49e7f.png
+G02,单件上衣,bdcef455923e4c89a2f97cd2af2d1202,一件浅蓝色的短袖T恤平铺展示。 T恤，浅蓝，短袖，纯色，衣物,https://aiwear-1406195251.cos.ap-shanghai.myqcloud.com/images/539bf970432f48559b72584e6ce8f7b1.png
+G03,印花衬衫,43f7a83f03fe4c8aacc00ab495907137,一件红色底白色雏菊图案的短袖衬衫。 红色，雏菊，短袖，衬衫，印花,https://aiwear-1406195251.cos.ap-shanghai.myqcloud.com/images/f36aba44f44f4f7fa328cb3fa84e999d.png
+G04,印花衬衫,c029c42edbc645ddb7fa9cb31bc0f015,黑色底粉色花卉图案的短袖衬衫，带有翻领和纽扣设计。 关键词：衬衫，花卉图案，黑色，短袖，翻领,https://aiwear-1406195251.cos.ap-shanghai.myqcloud.com/images/99647da0950546d99bc82211d2f5580f.png
+G05,连衣裙,94f1a1b2f0ce47da83bdf470959ed43e,黑色底红色波点连衣裙，复古风格，无袖设计，A字裙摆。 关键词：连衣裙，波点，复古，A字裙，无袖,https://aiwear-1406195251.cos.ap-shanghai.myqcloud.com/images/6b22fd6e1fb44272a1d8c0c9f18160bf.png
+G06,婚纱礼服,b33f2e511a7b4bbb9728d6541eeb004a,一位金发女子身着白色婚纱，站在简约背景前。 婚纱，新娘，优雅，白色，礼服,https://aiwear-1406195251.cos.ap-shanghai.myqcloud.com/images/2ce782f47c894656b61be057a876ced6.png
+G07,人物穿搭,bb922da035b948719cb483a551234c55,一位女性穿着牛仔外套、白色纱裙和贝雷帽，手提棕色包包，走在简约背景前。 牛仔外套，纱裙，贝雷帽，时尚穿搭，手提包,https://aiwear-1406195251.cos.ap-shanghai.myqcloud.com/images/4f809040323047f9a23792be669e0d3e.png
+G08,人物穿搭,e12fc264cf21453e886035e859e89ab5,一位戴眼镜的男子穿着黑色高领毛衣、灰色西裤和白色运动鞋，双手插兜站立。 时尚，男装，休闲，简约，穿搭,https://aiwear-1406195251.cos.ap-shanghai.myqcloud.com/images/9cb9dbc90095453e90d94acef822b13b.png
+G09,裤装,a35dfb4f04ad43e6a65861ed0d0d7074,浅蓝色牛仔裤，直筒设计，正面展示。 牛仔裤，浅蓝，直筒，休闲，时尚,https://aiwear-1406195251.cos.ap-shanghai.myqcloud.com/images/fe4c1564461344a58b547e1921faa688.png
+G10,动漫穿搭,d863125d9ff14338bdf3574999a0e2dc,一位粉发蓝眼的动漫少女，穿着蓝色制服和带有兔子图案的长袜，表情惊讶。 关键词：动漫少女，粉发，制服，兔子袜，惊讶,https://aiwear-1406195251.cos.ap-shanghai.myqcloud.com/images/9718191f7627461d89f270969bb4d00b.png

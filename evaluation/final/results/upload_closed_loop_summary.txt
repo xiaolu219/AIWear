@@ -1,0 +1,31 @@
+AIWear 图片上传闭环测试结果
+==========================================
+用户ID：10000001
+图库数量：44 → 45
+Redis集合：44 → 45
+新图片ID：df10327b33024845b221b3eff01dd835
+新图片URL：https://aiwear-1406195251.cos.ap-shanghai.myqcloud.com/images/5b6c7b12a654452f8a41b1e979a3713c.jpg
+
+检查项：9
+通过项：9
+闭环通过率：100.00%
+失败项：0
+
+上传耗时：5133.30 ms
+接口请求平均耗时：1113.73 ms
+
+验收标准：
+- Java上传接口成功
+- my-images数量增加1且新URL可见
+- COS对象可访问
+- Redis集合增加1且主记录存在
+- CLIP/BGE向量均为512维且范数约1
+- 原图图搜图Top1命中新图片
+- 使用生成描述文搜图Top1命中新图片
+- 全部检查项通过
+
+注意：当前项目没有图片删除接口，
+本次测试图片会保留在图库中。
+
+完整结果：/home/ubuntu/aiwear-eval/upload_closed_loop_results.csv
+失败结果：/home/ubuntu/aiwear-eval/upload_closed_loop_failures.csv

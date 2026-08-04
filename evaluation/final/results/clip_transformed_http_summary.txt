@@ -1,0 +1,32 @@
+AIWear CLIP 变换图片图搜图结果
+==========================================
+图库规模：44 张
+原图数量：10 张
+变换样本：30 个
+正式 HTTP 请求：30 次
+
+分变换结果：
+- resize_50: Hit@1=100.00%, Hit@3=100.00%, MRR=1.0000
+- jpeg_q45: Hit@1=100.00%, Hit@3=100.00%, MRR=1.0000
+- center_crop_75: Hit@1=100.00%, Hit@3=100.00%, MRR=1.0000
+
+整体 Hit@1：100.00%
+整体 Hit@3：100.00%
+整体 MRR：1.0000
+HTTP 请求错误数：0
+
+平均响应时间：321.82 ms
+P50：319.94 ms
+P95：329.09 ms
+P99：358.63 ms
+
+验收标准：
+- resize_50 Hit@1 ≥ 90%
+- jpeg_q45 Hit@1 ≥ 90%
+- center_crop_75 Hit@3 ≥ 80%
+- 整体 Hit@3 ≥ 90%
+- HTTP 请求错误数 = 0
+
+失败用例数：0
+完整结果：/home/ubuntu/aiwear-eval/clip_transformed_http_results.csv
+失败结果：/home/ubuntu/aiwear-eval/clip_transformed_http_failures.csv

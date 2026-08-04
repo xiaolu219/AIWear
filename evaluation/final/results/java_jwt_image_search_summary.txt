@@ -1,0 +1,18 @@
+AIWear Java图搜图 JWT鉴权测试结果
+============================================
+Java地址：http://127.0.0.1:8081
+测试场景：6 个
+鉴权与隔离通过率：100.00%
+失败场景数：0
+
+平均响应时间：217.00 ms
+
+验收标准：
+- 有效Token可访问本人数据
+- 伪造userId不能改变JWT用户身份
+- A的Token不得返回B的数据
+- 缺失或无效Token不得返回业务成功
+- 通过率 = 100%
+
+完整结果：/home/ubuntu/aiwear-eval/java_jwt_image_search_results.csv
+失败结果：/home/ubuntu/aiwear-eval/java_jwt_image_search_failures.csv

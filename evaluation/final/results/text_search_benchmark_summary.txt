@@ -1,0 +1,59 @@
+AIWear Java文搜图阶梯并发压测结果
+================================================
+接口：http://127.0.0.1:8081/api/file/search
+并发阶段：1, 5, 10, 20
+每阶段预热：5 秒
+每阶段正式时长：30 秒
+
+[并发 1]
+Samples：763
+Error %：0.0000%
+Throughput：25.43 req/s
+Average：39.33 ms
+Median：36.90 ms
+P90：41.94 ms
+P95：44.86 ms
+P99：78.98 ms
+Max：276.76 ms
+
+[并发 5]
+Samples：903
+Error %：0.0000%
+Throughput：30.10 req/s
+Average：165.93 ms
+Median：164.56 ms
+P90：187.25 ms
+P95：194.32 ms
+P99：209.26 ms
+Max：235.84 ms
+
+[并发 10]
+Samples：884
+Error %：0.0000%
+Throughput：29.47 req/s
+Average：338.96 ms
+Median：337.28 ms
+P90：378.98 ms
+P95：392.78 ms
+P99：418.82 ms
+Max：452.90 ms
+
+[并发 20]
+Samples：896
+Error %：0.0000%
+Throughput：29.87 req/s
+Average：668.89 ms
+Median：652.93 ms
+P90：728.72 ms
+P95：757.75 ms
+P99：1399.45 ms
+Max：1470.77 ms
+
+验收参考：
+- 所有阶段 Error = 0%
+- 1并发 P95 < 150ms
+- 5并发 P95 < 300ms
+- 10并发 P95 < 500ms
+- 20并发用于识别饱和点，重点观察错误率和P95
+
+逐请求结果：/home/ubuntu/aiwear-eval/text_search_benchmark_requests.csv

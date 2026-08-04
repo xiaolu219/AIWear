@@ -1,0 +1,3 @@
+﻿case_id,case_type,query,evaluation_rule,expected_image_ids,rank,returned_count,top1_image_id,top1_similarity,top3,passed,avg_latency_ms,error
+V2-055,困难负例,蓝色羽绒服,Empty,,,1,bdcef455923e4c89a2f97cd2af2d1202,0.5883,bdcef455923e4c89a2f97cd2af2d1202:0.5883,False,33.936,
+V2-060,困难负例,紫色西装套装,Empty,,,1,a4cf055a05084ff1819069210712cb5a,0.5744,a4cf055a05084ff1819069210712cb5a:0.5744,False,31.213,

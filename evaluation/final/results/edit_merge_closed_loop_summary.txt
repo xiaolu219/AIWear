@@ -1,0 +1,30 @@
+AIWear 图片编辑与合并闭环测试结果
+==============================================
+用户ID：10000001
+图库数量：45 → 45
+检查项：9
+通过项：9
+闭环通过率：100.00%
+失败项：0
+
+编辑耗时：24410.11 ms
+合并耗时：20540.40 ms
+全部接口平均耗时：4521.30 ms
+
+编辑保存地址：https://aiwear-1406195251.cos.ap-shanghai.myqcloud.com/image/edited/6087c0d9400e413bb9e9ecb57248428f.png
+合并保存地址：https://aiwear-1406195251.cos.ap-shanghai.myqcloud.com/image/merged/101c6a57e9f9468b8497959bab2a7694.png
+
+验收标准：
+- 跨用户编辑/合并被拒绝
+- 编辑接口返回 url 与 saveUrl
+- 合并接口返回 url 与 saveUrl
+- 两个 saveUrl 均可正常访问
+- edit/merge 历史记录各增加1条
+- 原始图库数量保持不变
+- 全部检查项通过
+
+注意：本轮会新增2条历史记录，
+并在对象存储中保留编辑和合并结果。
+
+完整结果：/home/ubuntu/aiwear-eval/edit_merge_closed_loop_results.csv
+失败结果：/home/ubuntu/aiwear-eval/edit_merge_closed_loop_failures.csv

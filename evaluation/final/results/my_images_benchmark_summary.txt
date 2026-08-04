@@ -1,0 +1,38 @@
+AIWear /api/file/my-images 并发压测结果
+==================================================
+接口：http://127.0.0.1:8081/api/file/my-images
+图库规模：45 张
+并发数：20
+预热时间：10 秒
+正式持续时间：120 秒
+
+Samples：92066
+Success：92066
+Failures：0
+Error %：0.0000%
+Throughput：767.22 req/s
+
+Average：26.06 ms
+Median：23.91 ms
+P90：42.72 ms
+P95：49.62 ms
+P99：64.87 ms
+Min：2.29 ms
+Max：131.57 ms
+
+Received：6914.69 KB/s
+平均响应体：9229.00 bytes
+
+历史基线（20并发、120秒）：
+- Throughput：约 108 req/s
+- Average：178 ms
+- P95：429 ms
+- P99：637.89 ms
+- Error：0%
+
+判定参考：
+- Error = 0%
+- Throughput 不低于历史基线的 90%
+- P95 不高于历史基线的 130%
+
+逐请求结果：/home/ubuntu/aiwear-eval/my_images_benchmark_requests.csv

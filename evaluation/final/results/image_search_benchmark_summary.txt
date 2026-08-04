@@ -1,0 +1,61 @@
+AIWear Java图搜图阶梯并发压测结果
+================================================
+接口：http://127.0.0.1:8081/api/file/search
+测试图片：https://aiwear-1406195251.cos.ap-shanghai.myqcloud.com/images/5b6c7b12a654452f8a41b1e979a3713c.jpg
+图片大小：74396 bytes
+并发阶段：1, 2, 5, 10
+每阶段预热：3 秒
+每阶段正式时长：20 秒
+
+[并发 1]
+Samples：60
+Error %：0.0000%
+Throughput：3.00 req/s
+Average：336.04 ms
+Median：331.44 ms
+P90：344.40 ms
+P95：354.09 ms
+P99：400.53 ms
+Max：400.53 ms
+
+[并发 2]
+Samples：70
+Error %：0.0000%
+Throughput：3.50 req/s
+Average：574.95 ms
+Median：573.27 ms
+P90：627.06 ms
+P95：644.08 ms
+P99：676.01 ms
+Max：676.01 ms
+
+[并发 5]
+Samples：85
+Error %：0.0000%
+Throughput：4.25 req/s
+Average：1177.90 ms
+Median：1174.28 ms
+P90：1301.60 ms
+P95：1338.10 ms
+P99：1439.91 ms
+Max：1439.91 ms
+
+[并发 10]
+Samples：81
+Error %：0.0000%
+Throughput：4.05 req/s
+Average：2397.73 ms
+Median：2427.57 ms
+P90：2609.49 ms
+P95：2649.41 ms
+P99：2828.75 ms
+Max：2828.75 ms
+
+验收参考：
+- 所有阶段 Error = 0%
+- 1并发 P95 < 600ms
+- 2并发 P95 < 1000ms
+- 5并发重点观察吞吐平台与排队
+- 10并发重点观察错误率和尾延迟
+
+逐请求结果：/home/ubuntu/aiwear-eval/image_search_benchmark_requests.csv

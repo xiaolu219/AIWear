@@ -1,0 +1,28 @@
+AIWear 图搜图用户隔离测试结果
+==========================================
+用户A：10000001，图库 44 张
+用户B：10000003，图库 2 张
+测试场景：4 个
+正式 HTTP 请求：12 次
+
+用户隔离通过率：100.00%
+HTTP 请求错误数：0
+
+平均响应时间：338.43 ms
+P50：334.97 ms
+P95：400.83 ms
+P99：400.83 ms
+
+验收标准：
+- 用户隔离通过率 = 100%
+- 返回结果全部属于请求 userId
+- 本用户原图检索 Hit@1 = 100%
+- 跨用户查询不得返回图片原所有者的数据
+- HTTP 请求错误数 = 0
+
+失败用例数：0
+完整结果：/home/ubuntu/aiwear-eval/clip_user_isolation_results.csv
+失败结果：/home/ubuntu/aiwear-eval/clip_user_isolation_failures.csv
+
+边界说明：本测试验证 Python/Redis 数据隔离；
+JWT 鉴权和伪造 userId 防护仍需通过 Java 对外接口单独验证。
